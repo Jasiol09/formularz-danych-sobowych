@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formularz</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+
+<body>
+    <h1>Formularz</h1>
+
+    <main>
+        <section class="lewy">
+            <form>
+                <p>Płeć:</p>
+                <input type="radio" name="plec" id="plec_k" value="K">
+                <label for="plec_k">kobieta</label>
+                <br>
+                <input type="radio" name="plec" id="plec_m" value="M">
+                <label for="plec_m">mężczyzna</label>
+                <br><br>
+
+                <label for="wiek">Wiek:</label>
+                <input type="number" id="wiek" min="0" max="120">
+                <br><br>
+
+                <input type="checkbox" id="zgoda">
+                <label for="zgoda">Zgoda</label>
+                <br><br>
+
+                <label for="kolor">Ulubiony kolor:</label>
+                <select id="kolor">
+                    <option value="">wybierz</option>
+                    <option value="czerwony">czerwony</option>
+                    <option value="zielony">zielony</option>
+                    <option value="niebieski">niebieski</option>
+                </select>
+                <br><br>
+
+                <button type="button" onclick="zapisz()">Zapisz</button>
+            </form>
+        </section>
+
+        <section class="prawy" id="wyniki">
+            <p>kobieta: <span id="liczba_k">0</span></p>
+            <p>mężczyzna: <span id="liczba_m">0</span></p>
+            <p>Średni wiek: <span id="sredni_wiek">0</span></p>
+            <p>Ilość zgód: <span id="ilosc_zgod">0</span></p>
+            <p>Kolory:</p>
+            <p>czerwony: <span id="kolor_czerwony">0</span></p>
+            <p>zielony: <span id="kolor_zielony">0</span></p>
+            <p>niebieski: <span id="kolor_niebieski">0</span></p>
+        </section>
+    </main>
+
+<script>
+let liczbaK = 0;
+let liczbaM = 0;
+let sumaWieku = 0;
+let ileOsob = 0;
+let iloscZgod = 0;
+let czerwony = 0;
+let zielony = 0;
+let niebieski = 0;
+
+function zmienKolor() {
+    let kolor = document.getElementById("kolor").value;
+    let ramka = document.getElementById("wyniki");
+
+    if (kolor == "czerwony") {
+        ramka.style.backgroundColor = "red";
+    }
+    if (kolor == "zielony") {
+        ramka.style.backgroundColor = "green";
+    }
+    if (kolor == "niebieski") {
+        ramka.style.backgroundColor = "blue";
+    }
+    if (kolor == "") {
+        ramka.style.backgroundColor = "white";
+    }
+}
+
+function zapisz() {
+    let wiek = document.getElementById("wiek").value;
+    wiek = Number(wiek);
+
+    let zgoda = document.getElementById("zgoda").checked;
+    let kolor = document.getElementById("kolor").value;
+    let ramka = document.getElementById("wyniki");
+
+    if (document.getElementById("plec_k").checked == true) {
+        liczbaK = liczbaK + 1;
+    }
+    if (document.getElementById("plec_m").checked == true) {
+        liczbaM = liczbaM + 1;
+    }
+
+    if (wiek > 0) {
+        sumaWieku = sumaWieku + wiek;
+        ileOsob = ileOsob + 1;
+    }
+
+    if (zgoda == true) {
+        iloscZgod = iloscZgod + 1;
+    }
+
+    if (kolor == "czerwony") {
+        czerwony = czerwony + 1;
+    }
+    if (kolor == "zielony") {
+        zielony = zielony + 1;
+    }
+    if (kolor == "niebieski") {
+        niebieski = niebieski + 1;
+    }
+
+    let sredni = 0;
+    if (ileOsob > 0) {
+        sredni = Math.round((sumaWieku / ileOsob) * 100) / 100;
+    }
+
+    document.getElementById("liczba_k").innerHTML = liczbaK;
+    document.getElementById("liczba_m").innerHTML = liczbaM;
+    document.getElementById("sredni_wiek").innerHTML = sredni;
+    document.getElementById("ilosc_zgod").innerHTML = iloscZgod;
+    document.getElementById("kolor_czerwony").innerHTML = czerwony;
+    document.getElementById("kolor_zielony").innerHTML = zielony;
+    document.getElementById("kolor_niebieski").innerHTML = niebieski;
+
+    ramka.style.display = "block";
+    zmienKolor();
+}
+</script>
+
+<footer>
+    <p>Stronę wykonał: Jan Szczepaniak</p>
+</footer>
+
+</body>
+
+</html>
